@@ -110,7 +110,6 @@
           });
           
           const result = await response.json();
-
           
           if (!result.status) {
             throw new Error(result.error);
@@ -137,11 +136,13 @@
 
           // таблица
           data.forEach(lead => {
+            const status = lead.status || 'new';
+            const statusText = lead.status || 'Новый';
             const tr = document.createElement('tr');
             tr.innerHTML = `
               <td>${lead.id || 'N/A'}</td>
               <td>${lead.email || 'N/A'}</td>
-              <td><span class="status-badge status-${lead.status || 'unknown'}">${lead.status || 'N/A'}</span></td>
+              <td><span class="status-badge status-${status}">${statusText}</span></td>
               <td>${lead.ftd || '0'}</td>
             `;
             tbody.appendChild(tr);
